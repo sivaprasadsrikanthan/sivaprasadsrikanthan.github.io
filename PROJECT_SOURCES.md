@@ -1,0 +1,10 @@
+# GitHub project sources
+
+Public READMEs supply project descriptions. Results are repository-reported, not independently reproduced.
+
+- https://github.com/Siva0911/budget-aware-llm-routing/blob/main/README.md — benchmark, methods, accuracy, AUROC and compute tradeoff.
+- https://github.com/Siva0911/Adaptive-Study-Planner-RL/blob/main/README.md — simulator, learners, held-out results and limitations.
+- https://github.com/Siva0911/chatters-spot/blob/main/README.md — tutorial attribution, real-time chat, social authentication, Firebase and Chat Engine.
+- https://github.com/Siva0911/blog/blob/main/README.md — Create React App scaffold. Repository metadata identifies the basic React blog.
+
+Stopwatch, url-shortner, test and Password_generator did not expose README.md at their checked default-branch paths and were not selected for detailed case studies. Private repositories are omitted. Existing resume projects remain because public repository matches were not established.
