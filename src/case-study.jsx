@@ -1,10 +1,30 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {githubProjects} from './github-projects.js';
-import {ProjectVisual,researchSlugs} from './project-gallery.jsx';
+import {projectCaseDetails} from './project-case-details.js';
+import {ProjectVisual,caseStudySlugs} from './project-gallery.jsx';
 import './style.css';
 const slug=location.pathname.split('/').pop().replace('.html','');
-const index=researchSlugs.indexOf(slug);
-const project=githubProjects[index];
-function CaseStudy(){const[theme,setTheme]=React.useState(document.documentElement.dataset.theme||'dark');function toggle(){const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;try{localStorage.theme=next}catch{}}React.useEffect(()=>{document.title=project.name+' | Sivaprasad Srikanthan';},[]);return <><a className="skip" href="#main">Skip to content</a><header className="floating-header"><a className="brand" href="/">SS<span>.</span></a><nav aria-label="Main navigation"><a href="/#projects">All projects</a><a href="/#about">About</a><a href="/#contact">Contact ↗</a></nav><button onClick={toggle} aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'}>{theme==='dark'?'☀':'☾'}</button></header><main id="main" className="case-main"><section><a className="case-back" href="/#projects">← Back to selected work</a><div className="section-label">RESEARCH CASE STUDY / {String(index+1).padStart(2,'0')}</div><h1>{project.name}</h1><p className="case-deck">{project.problem}</p><div className="work-stack">{project.stack.split(' · ').map(t=><span key={t}>{t}</span>)}</div><a className="case-source" href={project.url||'https://github.com/sivaprasadsrikanthan/'+project.repo}>{project.private?'Lab repository · access required':'View source repository'} ↗</a><ProjectVisual index={index}/></section><section className="case-body"><div><span className="section-label">01 / METHODS</span><h2>The approach.</h2></div><div><p>{project.work}</p>{project.details&&<ul>{project.details.map(d=><li key={d}>{d}</li>)}</ul>}</div></section><section className="case-body"><div><span className="section-label">02 / FINDINGS</span><h2>What the evidence shows.</h2></div><div><p>{project.result}</p><p className="case-attribution">Results reported in the repository README; benchmarks have not been independently reproduced for this portfolio.</p></div></section><section className="case-body"><div><span className="section-label">03 / INTERPRETATION</span><h2>Read with context.</h2></div><div><p>{project.scope}</p><p>These findings describe the documented experiment and its evaluation conditions.</p></div></section><section className="case-next"><a href={'/case-studies/'+researchSlugs[(index+1)%3]+'.html'}>Next research study: {githubProjects[(index+1)%3].name} ↗</a><a href="/#projects">All projects ↗</a></section></main><footer><span>Sivaprasad Srikanthan</span><a href="/#contact">Start a conversation ↗</a></footer></>};
+const index=caseStudySlugs.indexOf(slug);
+const base=githubProjects[index];
+const project=base?{...base,...projectCaseDetails[base.repo||base.id]}:null;
+function CaseStudy(){
+ const[theme,setTheme]=React.useState(document.documentElement.dataset.theme||'dark');
+ function toggle(){const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;try{localStorage.theme=next}catch{}}
+ React.useEffect(()=>{document.title=(project?.name||'Project not found')+' | Sivaprasad Srikanthan';},[]);
+ if(!project)return <main><section><h1>Project not found</h1><a href="/#projects">Return to projects</a></section></main>;
+ const research=index<3;
+ const next=(index+1)%githubProjects.length;
+ const source=project.repo?(project.url||'https://github.com/sivaprasadsrikanthan/'+project.repo):null;
+ return <>
+ <a className="skip" href="#main">Skip to content</a>
+ <header className="floating-header"><a className="brand" href="/">SS<span>.</span></a><nav aria-label="Main navigation"><a href="/#projects">All projects</a><a href="/#about">About</a><a href="/#contact">Contact ↗</a></nav><button onClick={toggle} aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'}>{theme==='dark'?'☀':'☾'}</button></header>
+ <main id="main" className="case-main">
+ <section><a className="case-back" href="/#projects">← Back to selected work</a><div className="section-label">{research?'RESEARCH':'PROJECT'} CASE STUDY / {String(index+1).padStart(2,'0')}{project.date?' · '+project.date:''}</div><h1>{project.name}</h1><p className="case-deck">{project.problem}</p><div className="work-stack">{project.stack.split(' · ').map(t=><span key={t}>{t}</span>)}</div>{source&&<div className="case-source-links"><a className="case-source" href={source}>{project.private?'Lab repository · access required':'View source repository'} ↗</a>{project.readme&&<a className="case-source" href={source+'/blob/main/'+project.readme}>Read the README ↗</a>}</div>}<ProjectVisual index={index}/></section>
+ <section className="case-body"><div><span className="section-label">01 / {research?'METHODS':'IMPLEMENTATION'}</span><h2>{research?'The approach.':'Architecture and features.'}</h2></div><div><p>{project.work}</p>{project.details&&<ul>{project.details.map(d=><li key={d}>{d}</li>)}</ul>}</div></section>
+ <section className="case-body"><div><span className="section-label">02 / {research?'FINDINGS':'DELIVERED FUNCTIONALITY'}</span><h2>{research?'What the evidence shows.':'Implementation outcomes.'}</h2></div><div><p>{project.result}</p><p className="case-attribution">{research?'Results reported in the repository README; benchmarks have not been independently reproduced for this portfolio.':source?'Implementation details documented in the project repository README.':'Based on the supplied resume and project description.'}</p></div></section>
+ <section className="case-body"><div><span className="section-label">03 / {research?'INTERPRETATION':'PROJECT CONTEXT'}</span><h2>{research?'Read with context.':'Scope and considerations.'}</h2></div><div><p>{project.scope}</p>{research&&<p>These findings describe the documented experiment and its evaluation conditions.</p>}</div></section>
+ <section className="case-next"><a href={'/case-studies/'+caseStudySlugs[next]+'.html'}>Next case study: {githubProjects[next].name} ↗</a><a href="/#projects">All projects ↗</a></section>
+ </main><footer><span>Sivaprasad Srikanthan</span><a href="/#contact">Professional inquiries ↗</a></footer></>;
+}
 createRoot(document.getElementById('root')).render(<CaseStudy/>);
