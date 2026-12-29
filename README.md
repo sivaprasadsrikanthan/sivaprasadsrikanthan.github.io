@@ -15,7 +15,7 @@ Production check: `npm run build`, then `npm run preview`.
 
 ## GitHub Pages
 
-Create a public repository named `Siva0911.github.io` under Siva0911, upload these files, and use `main` as the default branch. Under Settings → Pages → Build and deployment, select GitHub Actions. The included workflow publishes `dist` to https://siva0911.github.io/ after pushes to main. Never overwrite an existing portfolio repository without reviewing it first.
+Create a public repository named `sivaprasadsrikanthan.github.io` under sivaprasadsrikanthan, upload these files, and use `main` as the default branch. Under Settings → Pages → Build and deployment, select GitHub Actions. The included workflow publishes `dist` to https://sivaprasadsrikanthan.github.io/ after pushes to main. Never overwrite an existing portfolio repository without reviewing it first.
 
 ## Other hosting
 
