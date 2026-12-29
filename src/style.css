@@ -163,3 +163,45 @@ html:not([data-js]) .gallery-filters,html:not([data-js]) .theme-toggle{display:n
  .contact-icon-link{min-height:132px;padding:18px 12px;gap:14px;font-size:15px}
  .contact-icon-disc{width:60px;height:60px}
 }
+/* Tablet: give editorial text room between phone and desktop layouts. */
+@media(min-width:761px) and (max-width:1100px){
+ .floating-header nav{gap:14px}
+ .floating-header nav a{min-height:44px}
+ section{padding-block:64px}
+ .about-intro,.editorial-heading{gap:32px}
+ .chapter{padding:26px}
+ .career-stop{grid-template-columns:170px minmax(0,1fr);gap:20px;padding-left:22px}
+ .career-card{padding:24px}
+ .toolkit-row{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:24px}
+ .academic-card{padding:26px}
+ .contact-layout{gap:28px}
+ .gallery-copy{padding:24px}
+ .gallery-copy h3{font-size:28px}
+ .gallery-toolbar{align-items:flex-start;flex-direction:column;gap:12px}
+ .gallery-toolbar>p{margin:0}
+ .case-main>section:first-child{padding-top:32px}
+ .case-back{margin-bottom:26px}
+ .case-body{grid-template-columns:1fr 1.65fr;gap:30px}
+ .case-body h2{font-size:30px}
+ html{scroll-padding-top:115px}
+}
+@media(min-width:761px) and (max-width:900px){
+ .cover-composition{grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;align-items:start}
+ .cover-story{grid-column:1;grid-row:1;padding-top:12px}
+ .cover-portrait{grid-column:2;grid-row:1;max-width:320px;justify-self:center}
+ .cover-note{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding-bottom:0}
+ .cover-note-symbol{display:none}
+ .cover-note>.chapter-kicker{grid-column:1/-1}
+ .cover-note .hero-resume-link{grid-column:1/-1;justify-self:start;margin-top:0}
+ .cover-story p{font-size:15px}
+ .about-intro,.editorial-heading{grid-template-columns:1fr;gap:22px}
+ .about-intro>p,.editorial-heading>p{max-width:65ch}
+ .career-stop{grid-template-columns:1fr;gap:14px}
+ .career-date{padding-top:12px}
+ .career-marker{top:17px}
+ .gallery-card:first-child{display:block}
+ .contact-layout{grid-template-columns:1fr;gap:30px}
+ .contact-heading>p{max-width:60ch}
+ .case-body{grid-template-columns:1fr;gap:20px}
+ .case-body h2{margin-top:0}
+}
