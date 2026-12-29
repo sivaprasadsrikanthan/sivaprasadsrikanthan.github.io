@@ -30,3 +30,4 @@
 
 /* Supplied contact logos */
 .contact-logo-filters{position:absolute;pointer-events:none}.contact-icon-disc{width:68px;height:68px;flex-shrink:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);isolation:isolate;overflow:hidden}.contact-icon-disc img{display:block;width:40px;height:40px;object-fit:contain;mix-blend-mode:screen;filter:grayscale(1) invert(1) contrast(10)}.contact-icon-disc img.contact-logo-reverse{mix-blend-mode:screen;filter:grayscale(1) contrast(10)}html[data-theme=light] .contact-icon-disc img{mix-blend-mode:multiply;filter:grayscale(1) contrast(10)}html[data-theme=light] .contact-icon-disc img.contact-logo-reverse{mix-blend-mode:multiply;filter:grayscale(1) invert(1) contrast(10)}
+.contact-icon-disc img.contact-logo-reverse{clip-path:circle(32% at 50% 50%);transform:scale(1.4)}
