@@ -32,3 +32,38 @@
 .contact-icon-disc{width:68px;height:68px;flex-shrink:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--accent);overflow:hidden}.contact-icon-disc .contact-logo{display:block;width:40px;height:40px;flex-shrink:0}.contact-icon-disc .contact-logo-reverse{clip-path:circle(32% at 50% 50%);transform:scale(1.4)}.career-award{display:grid;gap:8px;margin:24px 0;padding:20px 22px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 14px 0 14px;background:var(--bg)}.career-award .chapter-kicker{color:var(--accent)}.career-award strong{font:500 19px/1.4 "Space Grotesk",sans-serif;color:var(--text)}.career-award>span:last-child{font-size:12px;color:var(--muted)}
 .visual-3{background:linear-gradient(135deg,var(--bg),#183344)}.visual-4{background:linear-gradient(135deg,var(--bg),#253444)}.visual-5{background:linear-gradient(135deg,var(--bg),#283044)}.gallery-copy .project-implementation{font-size:13px;line-height:1.8}.gallery-toolbar .gallery-filters{flex-wrap:wrap}
 .case-source-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:24px}.case-source-links .case-source{margin-bottom:0}
+
+/* Editorial consistency: shared type scale, reading rhythm, and spacing. */
+button{font-family:inherit}
+h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+main>section:not(.hero){padding-block:clamp(64px,7.5vw,96px)}
+.about-intro,.editorial-heading{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;margin:28px 0 40px}
+.about-intro>p,.editorial-heading>p,.contact-heading>p{font-size:17px;line-height:1.8;max-width:46ch;margin:0}
+.contact-heading h2{font-size:clamp(34px,4.7vw,56px)}
+.contact-layout{gap:48px;margin-top:28px}
+.chapter p,.career-card>p,.gallery-copy>p{font-size:15px;line-height:1.8}
+.chapter p,.career-card>p{margin:16px 0 0}
+.gallery-copy>p{margin:16px 0}.gallery-copy .project-implementation{font-size:14px;line-height:1.8}
+.chapter-tools{margin-top:24px}.work-stack{gap:8px}.work-stack span{font-size:12px}
+.visual-label,.visual-caption{font-size:10px;letter-spacing:.06em}
+.cover-portrait figcaption{font-size:10px;letter-spacing:.04em}.cover-edition{font-size:10px}
+.floating-header button{min-width:44px;min-height:44px;display:grid;place-items:center}
+.gallery-filters button{min-height:44px}.gallery-links a,.case-source,.case-back,.case-next a{min-height:44px;display:inline-flex;align-items:center}
+.gallery-links{padding-top:16px;gap:12px 20px}.case-back{margin-bottom:32px}
+.case-body{gap:48px}.case-body h2{font-size:clamp(29px,3vw,35px);line-height:1.25;margin:16px 0 0}
+.case-body p,.case-body li{line-height:1.8}.case-body>div>p:first-child{margin-top:0}
+.case-body ul{padding-left:22px;margin-block:20px 0}.case-body li{margin:12px 0}
+.case-attribution{margin-top:24px;padding-top:20px}.case-deck{line-height:1.65;max-width:64ch}
+html[data-theme=light] .visual-3{background:linear-gradient(135deg,var(--bg),#dceaf1)}
+html[data-theme=light] .visual-4{background:linear-gradient(135deg,var(--bg),#e5e5f0)}
+html[data-theme=light] .visual-5{background:linear-gradient(135deg,var(--bg),#e0eae9)}
+@media(max-width:760px){
+ html{scroll-padding-top:130px}
+ .about-intro,.editorial-heading{grid-template-columns:minmax(0,1fr);gap:24px;margin:24px 0 32px}
+ .about-intro>p,.editorial-heading>p,.contact-heading>p{font-size:16px}
+ .contact-layout{gap:32px;margin-top:24px}.contact-heading h2{font-size:34px}
+ .case-body{gap:20px}.case-body h2{font-size:30px;margin:12px 0 0}.case-main h1{font-size:clamp(36px,9vw,56px);line-height:1.12;letter-spacing:-.04em}
+ .case-deck{font-size:18px}.visual-label,.visual-caption{font-size:10px}.work-stack span{font-size:11px}
+ .cover-portrait figcaption{font-size:9px}.hero-masthead{font-size:9px}.cover-intro .chapter-kicker{font-size:9px}
+ .gallery-links a,.case-next a{font-size:13px}.cover-work,.hero-resume-link{min-height:44px;align-items:center}
+}
