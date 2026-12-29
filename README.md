@@ -23,6 +23,6 @@ Vercel / Netlify: build command `npm run build`, output directory `dist`. No env
 
 ## Content updates
 
-Edit `src/main.jsx`; appearance is in `src/style.css`. The downloadable resume is omitted pending explicit approval. TODOs intentionally remain visible where source evidence is missing: project URLs, evaluation results, internship end date, certifications and graduation date. The resume is the primary source for conflicting degree and employment information. No availability claim is made. Review the downloadable resume's phone number before public release.
+Edit `src/main.jsx`; appearance is in `src/style.css`. Resume is `public/resume.pdf`. TODOs intentionally remain visible where source evidence is missing: project URLs, evaluation results, internship end date, certifications and graduation date. The resume is the primary source for conflicting degree and employment information. No availability claim is made. Review the downloadable resume's phone number before public release.
 
 Google Fonts loads DM Sans and Space Grotesk, with local system fallbacks. No analytics, database, or contact-form service is used.
