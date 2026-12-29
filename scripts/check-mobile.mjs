@@ -1,0 +1,5 @@
+import {chromium} from 'playwright';
+import {preview} from 'vite';
+import assert from 'node:assert/strict';
+const s=await preview({preview:{port:4175,host:'127.0.0.1'}});
+const b=await chromium.launch();try{for(const width of [320,360,375,390,430]){const p=await b.newPage({viewport:{width,height:740}});await p.goto('http://127.0.0.1:4175');await p.evaluate(()=>document.fonts.ready);const r=await p.evaluate(()=>{const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right}};return {overflow:document.documentElement.scrollWidth>innerWidth,name:box('.cover-name'),portrait:box('.cover-portrait'),header:box('header'),hero:box('#home'),links:[...document.querySelectorAll('header nav a')].map(e=>({height:e.getBoundingClientRect().height,text:e.textContent}))}});assert(!r.overflow);assert(r.portrait.top>r.name.bottom);assert(r.hero.top>=r.header.bottom);assert(r.links.every(l=>l.height>=44));console.log(width,JSON.stringify(r));await p.screenshot({path:'audit-results/mobile-'+width+'.png'});await p.close()}}finally{await b.close();await s.httpServer.close()}
