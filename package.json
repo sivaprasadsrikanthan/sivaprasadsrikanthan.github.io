@@ -1,1 +1,23 @@
-{"name":"sivaprasad-portfolio","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview"},"dependencies":{"react":"^19.2.0","react-dom":"^19.2.0"},"devDependencies":{"vite":"^6.4.1"}}
+{
+  "name": "sivaprasad-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview",
+    "check:site": "node scripts/check-site.mjs",
+    "test:a11y": "node scripts/audit-browser.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1",
+    "@axe-core/playwright": "^4.10.2",
+    "playwright": "^1.51.0"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

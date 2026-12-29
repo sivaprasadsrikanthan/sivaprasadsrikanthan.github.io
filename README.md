@@ -1,28 +1,35 @@
-# Sivaprasad Srikanthan — Portfolio
+# Sivaprasad Srikanthan - Portfolio
 
-React and JavaScript portfolio with responsive CSS, dark/light themes, semantic sections and SEO metadata. Content comes from the supplied resume and LinkedIn PDF. Inspired structurally by Swetha's portfolio; all copy is original to this profile.
+React and JavaScript portfolio with an editorial design, responsive layouts, dark/light themes, and seven pre-rendered pages. Content comes from the supplied resume, profile, project descriptions, and repository READMEs.
 
-## Run
+## Local development
 
-Install Node.js 22 or later, then run:
+Use Node.js 22 and pnpm 11.25.0 (the version is recorded in package.json).
 
 ```sh
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
-Production check: `npm run build`, then `npm run preview`.
+## Production build and checks
 
-## GitHub Pages
+```sh
+pnpm run build
+pnpm run preview
+pnpm exec playwright install chromium
+pnpm run test:a11y
+```
 
-Create a public repository named `sivaprasadsrikanthan.github.io` under sivaprasadsrikanthan, upload these files, and use `main` as the default branch. Under Settings → Pages → Build and deployment, select GitHub Actions. The included workflow publishes `dist` to https://sivaprasadsrikanthan.github.io/ after pushes to main. Never overwrite an existing portfolio repository without reviewing it first.
+The build first creates browser assets, then renders the same React components into complete HTML for the home page and six case studies. React hydrates the static content to enable project filters and the theme control. The page content, navigation, and resume download remain available without JavaScript.
 
-## Other hosting
+The build generates canonical URLs, Open Graph and Twitter metadata, JSON-LD, robots.txt, and sitemap.xml. It checks page structure, static content, internal project links, and metadata, and reports compressed JavaScript/CSS sizes. Fonts use preconnects and display=swap; the portrait has explicit dimensions and high fetch priority.
 
-Vercel / Netlify: build command `npm run build`, output directory `dist`. No environment variables required.
+The browser audit runs axe WCAG A/AA checks on desktop/dark and mobile/light layouts for all seven pages. It also checks keyboard skip navigation, theme and filter controls, horizontal overflow, runtime/hydration errors, and content availability with JavaScript disabled. Reports include checks requiring manual review; automated tests are not a complete accessibility certification.
 
-## Content updates
+## Publish
 
-Edit `src/main.jsx`; appearance is in `src/style.css`. Resume is `public/resume.pdf`. TODOs intentionally remain visible where source evidence is missing: project URLs, evaluation results, internship end date, certifications and graduation date. The resume is the primary source for conflicting degree and employment information. No availability claim is made. Review the downloadable resume's phone number before public release.
+Repository: https://github.com/sivaprasadsrikanthan/sivaprasadsrikanthan.github.io
 
-Google Fonts loads DM Sans and Space Grotesk, with local system fallbacks. No analytics, database, or contact-form service is used.
+GitHub Pages source: GitHub Actions. Push to main to run the build and accessibility checks before deploying to https://sivaprasadsrikanthan.github.io/ .
+
+The downloadable resume is public/resume.pdf. Project content is in src/github-projects.js and src/project-case-details.js. Case-study routes are listed in src/project-gallery.jsx and vite.config.js.

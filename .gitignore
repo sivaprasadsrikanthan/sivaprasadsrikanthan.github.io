@@ -2,3 +2,8 @@ node_modules/
 dist/
 
 .pnpm-store/
+
+.prerender/
+audit-results/
+tmp/
+.browser-cache/
