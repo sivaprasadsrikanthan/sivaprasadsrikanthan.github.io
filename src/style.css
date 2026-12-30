@@ -219,4 +219,23 @@ html:not([data-js]) .gallery-filters,html:not([data-js]) .theme-toggle{display:n
 .implementation-notes li::before{content:'· ';color:var(--accent)}
 .case-main .implementation-visual{max-width:850px}
 @media(max-width:480px){.implementation-flow h4{font-size:21px;margin-bottom:18px}.implementation-steps li{padding:12px;gap:12px}.implementation-visual{gap:20px}.implementation-notes{display:grid;gap:6px}}
+/* Diagram readability across narrow phones and tablet gallery columns. */
+.implementation-visual{justify-content:flex-start}
+.implementation-steps li>div{min-width:0}
+.implementation-number{flex:0 0 20px}
+.implementation-notes li{font-size:12px;line-height:1.75}
+.implementation-visual>.visual-caption{font-size:12px;line-height:1.75;letter-spacing:.02em;overflow-wrap:break-word}
+.implementation-visual>.visual-label{line-height:1.7}
+@media(max-width:1100px){
+ .implementation-steps p{font-size:14px;line-height:1.7;overflow-wrap:break-word}
+ .implementation-steps strong{font-size:16px}
+ .implementation-notes{display:grid;gap:8px;margin-top:20px}
+ .implementation-steps{gap:12px}
+ .implementation-visual{gap:22px}
+}
+@media(max-width:480px){
+ .implementation-steps li{gap:10px;padding:14px 12px}
+ .implementation-flow h4{line-height:1.35}
+ .implementation-visual{padding:20px}
+}
 
